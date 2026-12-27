@@ -181,7 +181,10 @@ class MainActivity : AppCompatActivity() {
         // 贴纸编辑态：点击选中框以外任意区域退出，回到正常拍照模式。
         // 编辑中的贴纸会消费自己的触摸，落到本层的就是选中框以外的区域。
         binding.stickerLayer.setOnTouchListener { _, e ->
-            if (e.actionMasked == MotionEvent.ACTION_DOWN && editingSticker != null) exitEditMode()
+            if (e.actionMasked == MotionEvent.ACTION_DOWN && editingSticker != null) {
+                exitEditMode()
+                return@setOnTouchListener true // 退出编辑的这次点击就地消费，不落到预览层触发对焦
+            }
             editingSticker != null
         }
         binding.btnCatFilter.setOnClickListener { selectCategory(CATEGORY_FILTER) }
