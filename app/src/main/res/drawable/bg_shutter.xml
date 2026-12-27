@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快门按钮：深色镜头圈 + 光圈叶片图标（参考游戏相机风格） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 最外圈：中灰深色环 -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#3A3A3A" />
+        </shape>
+    </item>
+
+    <!-- 暗环（镜头筒） -->
+    <item
+        android:bottom="2.5dp"
+        android:left="2.5dp"
+        android:right="2.5dp"
+        android:top="2.5dp">
+        <shape android:shape="oval">
+            <solid android:color="#101010" />
+        </shape>
+    </item>
+
+    <!-- 内部镜片盘 -->
+    <item
+        android:bottom="7dp"
+        android:left="7dp"
+        android:right="7dp"
+        android:top="7dp">
+        <shape android:shape="oval">
+            <solid android:color="#1E1E1E" />
+        </shape>
+    </item>
+
+    <!-- 白色光圈叶片 -->
+    <item
+        android:bottom="14dp"
+        android:left="14dp"
+        android:right="14dp"
+        android:top="14dp"
+        android:drawable="@drawable/ic_aperture" />
+</layer-list>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 边框分类图标：圆角方框描边 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M5,7.5 C5,6.1 6.1,5 7.5,5 L16.5,5 C17.9,5 19,6.1 19,7.5 L19,16.5 C19,17.9 17.9,19 16.5,19 L7.5,19 C6.1,19 5,17.9 5,16.5 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2" />
+    <path
+        android:pathData="M8.5,8.5 L15.5,8.5 M8.5,11 L15.5,11"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round" />
+</vector>

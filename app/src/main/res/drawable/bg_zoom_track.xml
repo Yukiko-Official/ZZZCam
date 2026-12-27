@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 变焦滑杆轨道：深色圆角条 + 灰色描边（游戏相机风格），静态不随进度变化 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@android:id/background"
+        android:gravity="center_vertical">
+        <shape android:shape="rectangle">
+            <size android:height="12dp" />
+            <corners android:radius="6dp" />
+            <solid android:color="#141414" />
+            <stroke
+                android:width="2dp"
+                android:color="#3C3C3C" />
+        </shape>
+    </item>
+</layer-list>

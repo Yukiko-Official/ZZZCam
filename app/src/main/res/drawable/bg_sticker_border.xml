@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 贴纸编辑态：深色圆角描边 + 半透明白填充，删除/调整钮嵌在对角与边框相连 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#26FFFFFF" />
+    <stroke
+        android:width="2.5dp"
+        android:color="#F0181820" />
+    <corners android:radius="16dp" />
+</shape>

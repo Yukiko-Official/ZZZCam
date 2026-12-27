@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 变焦滑块：金属旋钮（黑底座 + 斜向高光金属面 + 内盘），左侧带电饭煲开关式凹槽横条 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 外圈黑色底座 -->
+    <item
+        android:width="28dp"
+        android:height="28dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="#0B0B0B" />
+        </shape>
+    </item>
+
+    <!-- 金属旋钮面：高光偏向左上，向右下压暗 -->
+    <item
+        android:width="24dp"
+        android:height="24dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:centerX="0.33"
+                android:centerY="0.3"
+                android:gradientRadius="15dp"
+                android:startColor="#C9C9C9"
+                android:centerColor="#8F8F8F"
+                android:endColor="#2F2F2F" />
+            <stroke
+                android:width="1dp"
+                android:color="#101010" />
+        </shape>
+    </item>
+
+    <!-- 内盘：稍暗一档，形成面缘台阶 -->
+    <item
+        android:width="17dp"
+        android:height="17dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:centerX="0.4"
+                android:centerY="0.35"
+                android:gradientRadius="10dp"
+                android:startColor="#9A9A9A"
+                android:centerColor="#6F6F6F"
+                android:endColor="#4E4E4E" />
+        </shape>
+    </item>
+
+    <!-- 凹槽下缘高光（先画，垫在凹槽下方露出 1dp） -->
+    <item
+        android:width="6dp"
+        android:height="2.5dp"
+        android:left="5.5dp"
+        android:top="14.25dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="1.25dp" />
+            <solid android:color="#59C9C9C9" />
+        </shape>
+    </item>
+
+    <!-- 凹槽横条（左侧，深色凹槽） -->
+    <item
+        android:width="6dp"
+        android:height="2.5dp"
+        android:left="5.5dp"
+        android:top="13.25dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="1.25dp" />
+            <solid android:color="#1F1F1F" />
+        </shape>
+    </item>
+</layer-list>

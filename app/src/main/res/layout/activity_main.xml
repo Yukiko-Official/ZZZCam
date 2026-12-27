@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        app:implementationMode="compatible" />
+
+    <!-- implementationMode=compatible（TextureView）：
+         SurfaceView 独立硬件图层的缓冲是相机流分辨率（16:9），vivo 等机型录屏时
+         抓取该图层不做等比缩放直接铺到 20:9 屏幕区域，回放里取景被纵向压扁。
+         TextureView 走普通视图合成，录屏与其他 UI 一致。轻微功耗/延迟代价可接受。 -->
+
+    <!-- 点击面板外关闭创意菜单：全屏透明遮罩。放在贴纸层之下——
+         菜单呼出时贴纸层在其上，点贴纸可直接进入编辑态；
+         点贴纸选中框以外的空白则穿透贴纸层落到遮罩上关闭面板 -->
+    <View
+        android:id="@+id/menuScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone" />
+
+    <!-- 贴纸层：位于相机画面（含滤镜）之上、边框之下；贴纸可拖动/缩放/旋转 -->
+    <FrameLayout
+        android:id="@+id/stickerLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 边框压暗层：套用边框时框外取景变暗，框内镂空保持原亮度 -->
+    <com.zzzcam.app.ui.FrameDimView
+        android:id="@+id/frameDim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- 边框实时预览层：Matrix 与取景画面的 FILL_CENTER 映射对齐 -->
+    <ImageView
+        android:id="@+id/frameOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="matrix"
+        android:visibility="gone"
+        tools:ignore="ContentDescription" />
+
+    <!-- 对焦环：对焦后可上下拖动调曝光，跟随手指移动 -->
+    <View
+        android:id="@+id/focusRing"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/bg_focus_marker"
+        android:visibility="invisible" />
+
+    <!-- 对焦中心点：固定在实际对焦位置，不随拖动移动 -->
+    <View
+        android:id="@+id/focusDot"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:background="@drawable/bg_focus_dot"
+        android:visibility="invisible" />
+
+    <!-- 曝光补偿指示器：贴在对焦框右侧，位置由代码按对焦框位置指定 -->
+    <TextView
+        android:id="@+id/evIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:gravity="center"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp"
+        android:background="@drawable/bg_ev_indicator"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:visibility="invisible"
+        tools:text="EV +0.3" />
+
+    <!-- 右上角：贴纸计数胶囊（n / 03，上限 3 张；整条即创意菜单入口：滤镜/边框/贴纸） -->
+    <LinearLayout
+        android:id="@+id/btnCreative"
+        android:layout_width="wrap_content"
+        android:layout_height="52dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_capsule"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="16dp"
+            android:src="@drawable/ic_photo_white" />
+
+        <TextView
+            android:id="@+id/tvPhotoCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="00 / 03"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <FrameLayout
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="3dp"
+            android:background="@drawable/bg_menu_knob">
+
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_wand_white" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- 右侧中部：快门（位置不变） -->
+    <FrameLayout
+        android:id="@+id/btnShutter"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="28dp"
+        android:background="@drawable/bg_shutter_ripple" />
+
+    <!-- 右下角：翻转 + 两个预留按键 -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|bottom"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="28dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnFlip"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/btn_flip"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/btnReserve1"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/btn_reserve1"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/btnReserve2"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/btn_reserve2"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <!-- 底部中间：变焦拨杆（− 滑杆 +） -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnZoomOut"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_zoom_button"
+            android:gravity="center"
+            android:text="−"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <SeekBar
+            android:id="@+id/zoomSlider"
+            android:layout_width="240dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:max="1000"
+            android:minHeight="28dp"
+            android:progressDrawable="@drawable/bg_zoom_track"
+            android:thumb="@drawable/bg_zoom_thumb"
+            android:thumbOffset="0dp"
+            android:splitTrack="false" />
+
+        <TextView
+            android:id="@+id/btnZoomIn"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_zoom_button"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 创意菜单：从底部抬起——左上方分类胶囊 + 主体选择条（内容随胶囊分类切换） -->
+    <LinearLayout
+        android:id="@+id/creativeMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- 分类胶囊（同右上角胶囊样式）：滤镜 / 边框 / 贴纸 -->
+        <LinearLayout
+            android:id="@+id/menuCapsule"
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_capsule"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/btnCatFilter"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_menu_knob">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_cat_filter"
+                    tools:ignore="ContentDescription" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/btnCatFrame"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_menu_knob">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_cat_frame"
+                    tools:ignore="ContentDescription" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/btnCatSticker"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/bg_menu_knob">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_cat_sticker"
+                    tools:ignore="ContentDescription" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- 主体：横向选择条（选项由代码按分类填充） -->
+        <HorizontalScrollView
+            android:id="@+id/menuBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_menu_panel"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/menuItemsRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="10dp" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/hintPermission"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="@string/hint_permission"
+        android:textColor="@color/text_primary"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+</FrameLayout>

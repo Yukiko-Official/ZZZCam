@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 分类胶囊内选中按钮：保持深色圆底，金色描边高亮 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#1A1A1A" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/accent" />
+</shape>

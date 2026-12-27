@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 白色魔法棒：整根圆头棒被切开——棒头（圆尖+平切口）与棒身（平切口+圆尾）同轴斜向，右上大四角星芒 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 四角星芒（右上，内凹弧边，加大版） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18.4,0.6 C19.1,3.8 20.7,5.3 23.8,6.0 C20.7,6.7 19.1,8.2 18.4,11.4 C17.7,8.2 16.1,6.7 13.0,6.0 C16.1,5.3 17.7,3.8 18.4,0.6 Z" />
+    <!-- 棒：加粗缩短，先水平画再旋转 60°，整体下移 -->
+    <group
+        android:rotation="55"
+        android:pivotX="12"
+        android:pivotY="12"
+        android:translateY="4.5">
+        <!-- 棒头：左端圆尖 + 右侧平切口 -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M4.9,8.4 L3.6,8.4 A3.6,3.6 0 0 0 3.6,15.6 L4.9,15.6 Z" />
+        <!-- 棒身：左侧平切口 + 右端圆尾 -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M6.3,8.4 L12.4,8.4 A3.6,3.6 0 0 1 12.4,15.6 L6.3,15.6 Z" />
+    </group>
+</vector>

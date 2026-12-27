@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快门光圈叶片：5 片白色叶片绕中心旋转排布（每 72° 一片），
+     叶尖逆时针拖后形成风车扫掠感，中心为五边形开孔 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 基准叶片：外圆弧(-90°→-35°) + 长边收拢到内圈叶尖(半径2.7, -123°，逆时针方向) -->
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="0">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12,3.4 A8.6,8.6 0 0 1 19.05,7.07 L10.53,9.74 Z" />
+    </group>
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="72">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12,3.4 A8.6,8.6 0 0 1 19.05,7.07 L10.53,9.74 Z" />
+    </group>
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="144">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12,3.4 A8.6,8.6 0 0 1 19.05,7.07 L10.53,9.74 Z" />
+    </group>
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="216">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12,3.4 A8.6,8.6 0 0 1 19.05,7.07 L10.53,9.74 Z" />
+    </group>
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="288">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12,3.4 A8.6,8.6 0 0 1 19.05,7.07 L10.53,9.74 Z" />
+    </group>
+</vector>

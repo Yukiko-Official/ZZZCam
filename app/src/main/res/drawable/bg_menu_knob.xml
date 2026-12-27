@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 胶囊右端的圆形按钮底：比胶囊略深的圆，纯 XML 绘制 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#1A1A1A" />
+    <stroke
+        android:width="2dp"
+        android:color="#3C3C3C" />
+</shape>

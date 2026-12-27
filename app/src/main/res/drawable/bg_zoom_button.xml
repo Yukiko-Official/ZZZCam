@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 变焦 −/+ 圆钮：纯黑实心圆 + 弱描边（游戏相机风格） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#0D0D0D" />
+            <stroke
+                android:width="1.5dp"
+                android:color="#2A2A2A" />
+        </shape>
+    </item>
+</layer-list>

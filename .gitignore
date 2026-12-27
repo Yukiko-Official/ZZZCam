@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+
+# Local configuration (machine-specific paths, never commit)
+local.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# WorkBuddy assistant workspace data (session/memory files)
+.workbuddy/
+
+# WorkBuddy session file
+*.miora
+
+# LUT working files: HaldCLUT source (converted cube already tracked)
+luts/*.tif
+
+# Release output (build artifacts are never committed)
+*.apk

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">咔嚓仔</string>
+    <string name="hint_permission">相机权限被拒绝，请到系统设置中开启后重启应用</string>
+    <string name="save">保存</string>
+    <string name="tab_filter">滤镜</string>
+    <string name="tab_sticker">贴纸</string>
+    <string name="tab_frame">边框</string>
+    <string name="preview_desc">照片预览</string>
+    <string name="thumbnail_desc">效果缩略图</string>
+</resources>
